@@ -1,5 +1,9 @@
 
+import { useNavigate } from "react-router-dom";
+
 function ProductCard({ product }) {
+  const navigate = useNavigate();
+
   return (
     <article className="product-card">
       <div className={`product-art product-art-${product.id}`}>
@@ -10,20 +14,20 @@ function ProductCard({ product }) {
 
       <div className="product-content">
         <span className="product-category">{product.category}</span>
-
         <h3>{product.title}</h3>
-
         <p>{product.description}</p>
 
         <div className="product-price-row">
           <div className="price-group">
             <strong>₹{product.price}</strong>
-            <del>₹{product.oldPrice}</del>
+            {product.oldPrice > product.price && (
+              <del>₹{product.oldPrice}</del>
+            )}
           </div>
 
           <button
             className="product-button"
-            onClick={() => alert("Product details and payment will be added soon!")}
+            onClick={() => navigate(`/book/${product.id}`)}
           >
             View Details ↗
           </button>

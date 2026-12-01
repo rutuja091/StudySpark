@@ -826,3 +826,331 @@
     gap: 17px;
   }
 }
+
+.product-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 15, 35, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.product-modal {
+  position: relative;
+  background: white;
+  width: 100%;
+  max-width: 430px;
+  padding: 35px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background: #f2eff8;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.modal-emoji {
+  font-size: 55px;
+  margin: 20px 0;
+}
+
+.product-modal h2 {
+  margin-bottom: 12px;
+}
+
+.product-modal p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.modal-price {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 20px 0;
+}
+
+.modal-buy-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #7050c9;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Checkout Popup Styling */
+
+.checkout-modal {
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px 25px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(30, 20, 60, 0.2);
+}
+
+.checkout-modal h2 {
+  color: #30204f;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.checkout-modal h3 {
+  color: #493276;
+  font-size: 17px;
+  margin: 20px 0 15px;
+}
+
+.checkout-modal > p {
+  color: #777;
+  font-size: 14px;
+}
+
+.checkout-modal .modal-price {
+  color: #7048c8;
+  background: #f5f0ff;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 18px 0;
+}
+
+.payment-qr {
+  display: block;
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  margin: 15px auto;
+  padding: 12px;
+  background: #ffffff;
+  border: 2px solid #e8defb;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(80, 50, 130, 0.12);
+}
+
+.checkout-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.checkout-modal form input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #ddd3ee;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.checkout-modal form input:focus {
+  border-color: #8055d5;
+  box-shadow: 0 0 0 3px rgba(128, 85, 213, 0.1);
+}
+
+.checkout-modal .modal-buy-button {
+  margin-top: 5px;
+  background: linear-gradient(135deg, #8055d5, #6039ad);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.checkout-modal .modal-buy-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(96, 57, 173, 0.25);
+}
+
+@media (max-width: 480px) {
+  .checkout-modal {
+    padding: 25px 18px;
+  }
+
+  .payment-qr {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+
+
+/* STUDYSPARK - NEW TYPOGRAPHY & DESIGN */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #172b55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: 'Inter', sans-serif;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  font-weight: 800;
+}
+
+.hero-text {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.section-heading h2,
+.about-section h2,
+.newsletter-section h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -1.5px;
+  font-weight: 800;
+}
+
+.section-heading p,
+.about-section p,
+.newsletter-section p {
+  font-size: 15px;
+}
+
+.product-card {
+  border: 1px solid #e8edf5;
+  border-radius: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(23, 43, 85, 0.09);
+}
+
+.product-art {
+  height: 185px;
+}
+
+.product-content {
+  padding: 24px;
+}
+
+.product-content h3 {
+  font-size: 19px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.product-content p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #66758c;
+}
+
+.product-category {
+  font-size: 11px;
+  letter-spacing: 0.8px;
+}
+
+.price-group strong {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.product-button {
+  padding: 11px 15px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+/* DETAILS POPUP */
+
+.product-modal {
+  max-height: 88vh;
+  overflow-y: auto;
+  max-width: 480px;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 25px 70px rgba(15, 30, 60, 0.2);
+}
+
+.product-modal h2 {
+  font-size: 25px;
+  line-height: 1.4;
+  font-weight: 800;
+  color: #172b55;
+}
+
+.product-modal p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #66758c;
+}
+
+.modal-buy-button {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  background: #3568e8;
+  border-radius: 10px;
+}
+
+.modal-buy-button:hover {
+  background: #234fc2;
+}
+
+/* CHECKOUT */
+
+.checkout-modal {
+  max-width: 460px;
+  border-radius: 20px;
+}
+
+.checkout-modal h2 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.checkout-modal form input {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .product-content h3 {
+    font-size: 18px;
+  }
+
+  .product-modal {
+    padding: 28px 20px;
+  }
+}

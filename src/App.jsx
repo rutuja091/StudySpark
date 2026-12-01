@@ -1,22 +1,72 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ProductCard from "./components/ProductCard";
 import Footer from "./components/Footer";
-import products from "./data/products";
+import BookDetails from "./BookDetails";
+
+import { supabase } from "./supabaseClient";
 import "./App.css";
 
-function App() {
+function HomePage() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
 
+  useEffect(() => {
+    const fetchProducts = async () => {
+      setLoading(true);
+      setError("");
+
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .eq("is_active", true)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Products fetch error:", error.message);
+        setError("Unable to load products. Please try again later.");
+        setProducts([]);
+      } else {
+        const formattedProducts = data.map((product) => ({
+          id: product.id,
+          title: product.title,
+          category: product.category || "General",
+          description: product.description || "",
+          topics: product.topics || "",
+          learningOutcomes: product.learning_outcomes || "",
+          price: product.price_inr,
+          oldPrice: Math.round(Number(product.price_inr) * 1.5),
+          icon:
+            product.category === "Python"
+              ? "🐍"
+              : product.category === "SQL"
+              ? "🗄️"
+              : product.category === "Web Development"
+              ? "💻"
+              : "📘",
+          tag: "NEW",
+          level: "Beginner",
+        }));
+
+        setProducts(formattedProducts);
+      }
+
+      setLoading(false);
+    };
+
+    fetchProducts();
+  }, []);
+
   const categories = [
     "All",
-    "Programming",
-    "Database",
-    "Web Development",
-    "Interview Preparation",
+    ...new Set(products.map((product) => product.category)),
   ];
 
   const filteredProducts = useMemo(() => {
@@ -30,7 +80,7 @@ function App() {
 
       return matchesSearch && matchesCategory;
     });
-  }, [search, category]);
+  }, [products, search, category]);
 
   return (
     <div className="app">
@@ -92,7 +142,15 @@ function App() {
           </div>
         </div>
 
-        {filteredProducts.length > 0 ? (
+        {loading ? (
+          <div className="empty-state">
+            <h3>Loading products...</h3>
+          </div>
+        ) : error ? (
+          <div className="empty-state">
+            <h3>{error}</h3>
+          </div>
+        ) : filteredProducts.length > 0 ? (
           <div className="product-grid">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
@@ -115,8 +173,7 @@ function App() {
         )}
 
         <p className="store-disclaimer">
-          Sample product listings and prices. Purchase and digital delivery
-          features are not active yet.
+          Product listings are managed by StudySpark.
         </p>
       </section>
 
@@ -142,6 +199,17 @@ function App() {
 
       <Footer />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/book/:id" element={<BookDetails />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
