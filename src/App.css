@@ -1232,3 +1232,48 @@ button {
     height: 220px;
   }
 }
+
+/* Authentication Navbar Buttons */
+
+.nav-login,
+.nav-signup {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-login {
+  color: #4b3ca7;
+}
+
+.nav-signup,
+.nav-auth-button {
+  background: #5b4bd8;
+  color: #ffffff;
+  border: none;
+  padding: 10px 19px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.nav-signup:hover,
+.nav-auth-button:hover {
+  background: #4032ad;
+  transform: translateY(-2px);
+}
+
+.nav-auth-button {
+  font-family: inherit;
+}
+
+@media (max-width: 768px) {
+  .nav-links .nav-login,
+  .nav-links .nav-signup,
+  .nav-links .nav-auth-button {
+    display: inline-block;
+    margin: 6px 0;
+  }
+}

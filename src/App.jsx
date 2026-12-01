@@ -8,6 +8,12 @@ import ProductCard from "./components/ProductCard";
 import Footer from "./components/Footer";
 import BookDetails from "./BookDetails";
 
+import Login from "./Login";
+import Signup from "./Signup";
+import ForgotPassword from "./ForgotPassword";
+import ResetPassword from "./ResetPassword";
+
+import { AuthProvider } from "./AuthContext";
 import { supabase } from "./supabaseClient";
 import "./App.css";
 
@@ -205,10 +211,16 @@ function HomePage() {
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/book/:id" element={<BookDetails />} />
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/book/:id" element={<BookDetails />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }
